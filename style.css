@@ -1,0 +1,19 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #252627; background: white; font: 17px/1.65 Arial, sans-serif }
+header { border-top: 5px solid #9e2736; border-bottom: 1px solid #ddd }
+nav,main { width: min(92%, 1240px); margin: auto }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; min-height: 64px; font-size: 15px }
+a { color: #92283a; text-underline-offset: 4px }
+nav a { color: #343434 }
+main { display: grid; grid-template-columns: clamp(195px, 24%, 290px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); padding-top: 55px; padding-bottom: 64px }
+h1,h2,h3 { line-height: 1.2; margin-top: 0 }
+h1 { font: 500 clamp(36px,4vw,52px)/1.06 Georgia, serif; margin-bottom: 18px }
+h2 { font: 500 30px/1.2 Georgia, serif; margin-bottom: 16px }
+h3 { font-size: 18px; margin: 20px 0 5px }
+p { margin: 0 0 14px }
+aside p { color: #545659; font-size: 15px }
+section + section { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 24px }
+@media(max-width: 740px) { main { display: block; padding-top: 32px } aside { margin-bottom: 32px } nav { gap: 16px } }
+
+nav a { text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent }
+nav a[aria-current="page"], nav a:hover { color: #92283a; border-bottom-color: currentColor }
