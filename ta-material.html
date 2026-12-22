@@ -5,6 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TA Material | Dezhong (Tony) Xu</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#tour{background:#faf9f4;border-bottom:1px solid #e7e4da;color:#20383c}
+#tour.ready{height:245svh}
+.stage{position:sticky;top:0;width:min(92%,1200px);margin:auto;height:calc(100svh - 70px);min-height:580px;display:grid;grid-template-columns:38% 62%;align-items:center}
+.kicker{font:bold 12px Arial;letter-spacing:2px;color:#962837}
+.stage h1{font-size:clamp(46px,5.2vw,78px);letter-spacing:-.045em;margin:18px 0}
+.stage p{line-height:1.5;color:#506264;max-width:390px}
+.stage canvas{width:100%;height:100%;min-height:0;display:block;background:radial-gradient(#d7dfd7 .9px,transparent 1px) center/19px 19px}
+.choices{margin:22px 0;max-width:405px}
+.stage button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.choices button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-top:1px solid #d9ded6;text-align:left;font-size:16px}
+.choices button:before{content:"";border-radius:4px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
+.choices b{margin-left:auto;font-size:clamp(11px,1.4vw,13px);color:var(--ink)}
+.choices button:is(:hover,[aria-pressed=true]){color:var(--ink);font-weight:bold}
+#toggle{background:#94253a;color:white;padding:12px 19px;border-radius:26px;font-size:14px;margin-right:16px}
+#toggle:hover{background:#71162a}
+.stage a{font-size:14px}
+#prompt{min-height:3em}
+@media(max-width:760px){
+.stage{grid-template-columns:100%;grid-template-rows:auto 1fr auto;min-height:610px;padding:12px 0;height:calc(100svh - 110px)}
+.intro{display:contents}
+.stage h1{font-size:clamp(29px,7.7vw,42px);margin:6px 0}
+.stage p{font-size:14px;margin:0;max-width:none}
+.stage canvas{grid-row:2}
+.choices{margin:4px 0 10px;max-width:none}
+.choices button{padding:6px 0;font-size:14px}
+.kicker{font-size:10px}
+}
+@media(max-width:760px) and (max-height:740px){
+.stage{height:100svh;min-height:0}
+.stage p{font-size:13px}
+.choices button{padding:4px 0}
+#toggle{padding:10px 14px}
+}
+@media(max-height:539px), (min-width:761px) and (max-height:640px){.stage{position:relative;height:auto}#tour.ready{height:auto}.stage canvas{height:410px}}
+@media(max-width:760px){.choices b{font-size:12px}}
+@media(max-width:355px){.choices button{font-size:12px}.choices b{font-size:11px}}
+@media(min-width:761px) and (max-width:900px){.choices button{font-size:13px}}
+</style>
 </head>
 <body>
 <header><nav aria-label="Main navigation">
@@ -14,10 +53,27 @@
 <a href="education.html">Education</a>
 <a href="ta-material.html" aria-current="page">TA Material</a>
 </nav></header>
+<div id="tour" hidden>
+<div class="stage">
+<div class="intro">
+<div><div class="kicker">TA MATERIAL &nbsp; / &nbsp; NC STATE</div>
+<h1>Inside an intersection</h1>
+<p id="prompt" aria-live="polite">Scroll to separate the four layers, or choose a layer to explore its role in traffic.</p></div>
+<div>
+<div class="choices" role="group" aria-label="Explore by layer">
+<button style="--ink:#a33243" data-q="How does a tram’s stopping distance affect where it can share a street with cars and buses?">Vehicles &amp; transit <b>CE 305 · CE 505</b></button>
+<button style="--ink:#995709" data-q="If the bus gets five more seconds of green, what happens to the queue on the crossing street?">Signals &amp; signs <b>CE 502</b></button>
+<button style="--ink:#326395" data-q="How would a wider corner help a turning bus, and how far would pedestrians have to walk?">Roads &amp; tracks <b>CE 503 · CE 505</b></button>
+<button style="--ink:#327556" data-q="Where could a new road cross the stream without a steep climb on either side?">Terrain &amp; topology <b>CE 305 · CE 503</b></button>
+</div>
+<button id="toggle">Separate layers ↓</button><a href="#ta-material">Course materials</a>
+</div></div>
+<canvas role="img" aria-label="An isometric four-way intersection with cars, a bus and a tram above signals, roads and contoured land."></canvas>
+</div></div>
 <main>
-<aside><h1>Dezhong (Tony) Xu</h1><p>Ph.D. student in Civil Engineering<br>North Carolina State University<br>Raleigh, North Carolina</p><a href="mailto:dxu7@ncsu.edu">dxu7@ncsu.edu</a><br><a href="https://github.com/Dejong614">GitHub</a></aside>
+<aside><h2>Dezhong (Tony) Xu</h2><p>Ph.D. student in Civil Engineering<br>North Carolina State University<br>Raleigh, North Carolina</p><a href="mailto:dxu7@ncsu.edu">dxu7@ncsu.edu</a><br><a href="https://github.com/Dejong614">GitHub</a></aside>
 <div>
 <section id="ta-material"><h2>TA Material</h2>
 <h3>Course materials</h3><p>At NC State, I have supported CE 305, CE 502, CE 503, CE 505, and CE 497/595. Study guides and worked examples will appear here by course.</p>
 <h3>Tools</h3><p>Small tools for transportation engineering coursework will be posted here as they become available.</p></section>
-</div></main></body></html>
+</div></main><script src="intersection.js"></script></body></html>
