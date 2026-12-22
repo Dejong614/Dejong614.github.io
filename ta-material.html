@@ -33,6 +33,15 @@
 .kicker{font-size:10px}
 }
 @media(max-height:640px){.stage{position:relative;height:auto;min-height:0;padding:16px 0}#tour.ready{height:auto}.stage canvas{height:350px}}
+.stage .instruction{margin-top:8px;color:#20383c}
+#ta-material table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;color:#20383c}
+#ta-material th,#ta-material td{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid #d9ded6}
+#ta-material thead{background:#faf9f4;color:#92283a}
+#ta-material tbody th{width:44%}
+#ta-material small{display:block;font-size:13px;font-weight:normal;color:#506264}
+#ta-material td{font-variant-numeric:tabular-nums}
+@media(max-width:540px){#ta-material table,#ta-material small{font-size:12px}#ta-material th,#ta-material td{padding:9px 4px}}
+@media(min-width:761px) and (max-height:760px){.stage h1{font-size:23px}.stage p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -47,15 +56,16 @@
 <div class="stage">
 <div class="intro">
 <div><div class="kicker">TA MATERIAL &nbsp; / &nbsp; NC STATE</div>
-<h1><strong>Transportation engineering operates as a complex system science</strong>, where the ultimate goal is a <strong>multi-objective optimization balancing competing factors</strong>.</h1>
-<p>To show how NC State courses approach these trade-offs, I group the factors into four categories: stakeholders, roadside facilities, road facilities, and geotechnical and spatial constraints. Select a course to see what it emphasizes.</p></div>
+<h1><strong>Transportation engineering is grounded in complex systems science</strong>, with the ultimate goal of <strong>balancing competing objectives through multi-objective optimization</strong>.</h1>
+<p>To illustrate how different courses at NC State approach these trade-offs, I divide the transportation system into four interconnected layers: users and vehicles, operations and control, physical infrastructure, and environmental and spatial constraints.</p>
+<p class="instruction">Select a course to explore which parts of the system it emphasizes.</p></div>
 <div>
 <div class="choices" role="group" aria-label="NC State courses">
-<button data-focus="all" data-caption="All four categories">CE 305</button>
+<button data-focus="all" data-caption="All four layers">CE 305</button>
 <button data-focus="cars bus signals" data-caption="Road vehicles and traffic signals">CE 502</button>
 <button data-focus="terrain roads" data-caption="Topography, roads and intersections">CE 503</button>
 <button data-focus="bus" data-caption="Public transit · Bus">CE 497/595</button>
-<button data-focus="train" data-caption="Rail transportation · Train">CE 505</button>
+<button data-focus="train tracks" data-caption="Rail transportation · Train and tracks">CE 505</button>
 </div>
 <p id="prompt" aria-live="polite"></p>
 <button id="toggle">Separate layers ↓</button><a href="#ta-material">Course materials</a>
@@ -67,5 +77,16 @@
 <div>
 <section id="ta-material"><h2>TA Material</h2>
 <h3>Course materials</h3><p>At NC State, I have supported CE 305, CE 502, CE 503, CE 505, and CE 497/595. Study guides and worked examples will appear here by course.</p>
+<h3>How the courses connect</h3>
+<p>A protected left turn can reduce conflicts with oncoming traffic while increasing delay for other drivers. The diagram highlights a few features of each course. The table shows how I connect the courses to all four layers.</p>
+<table aria-label="Course emphasis by transportation system layer">
+<thead><tr><th scope="col">System layer</th><th scope="col">Primary focus</th><th scope="col">Secondary focus</th></tr></thead>
+<tbody>
+<tr><th scope="row">Users &amp; Vehicles<small>Who travels, and how?</small></th><td>CE&nbsp;305, CE&nbsp;502, CE&nbsp;497/595, CE&nbsp;505</td><td>CE&nbsp;503</td></tr>
+<tr><th scope="row">Operations &amp; Control<small>How is movement managed?</small></th><td>CE&nbsp;305, CE&nbsp;502, CE&nbsp;497/595, CE&nbsp;505</td><td>—</td></tr>
+<tr><th scope="row">Physical Infrastructure<small>What supports movement?</small></th><td>CE&nbsp;305, CE&nbsp;503, CE&nbsp;505</td><td>CE&nbsp;502, CE&nbsp;497/595</td></tr>
+<tr><th scope="row">Environment &amp; Spatial Constraints<small>How do terrain and available space limit design choices?</small></th><td>CE&nbsp;305, CE&nbsp;503</td><td>CE&nbsp;505</td></tr>
+</tbody></table>
+<small>CE 497/595 refers to the public transportation section.</small>
 <h3>Tools</h3><p>Small tools for transportation engineering coursework will be posted here as they become available.</p></section>
-</div></main><script src="intersection.js?v=courses1"></script></body></html>
+</div></main><script src="intersection.js?v=layers2"></script></body></html>

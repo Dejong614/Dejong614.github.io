@@ -108,11 +108,13 @@
       box(s>0?1:-48,s*76,0,47,3,0,white)
     }
   }
-  function surroundings() {
+  function tracks() {
     for(const y of [-31,-15]) {
       box(-155,y,0,310,3,0,'#364655')
       box(-155,y,0,310,1,0,'#c7d4d9')
     }
+  }
+  function surroundings() {
     building(-134,-134,50,62,'#ffbc84')
     building(-73,-135,20,47,'#ffdeac')
     building(-136,78,41,38,'#ffdd94')
@@ -174,10 +176,10 @@
     ctx.restore()
   }
   const layers=[
-    ['Stakeholders','#a33243',{train:()=>vehicle(-151,-22,70,'#15afa8',true),cars,bus}],
-    ['Roadside facilities','#995709',{signals:control,signs}],
-    ['Road facilities','#326395',{roads,surroundings}],
-    ['Geotech / space','#327556',{terrain}]
+    [['Users & Vehicles'],'#a33243',{train:()=>vehicle(-151,-22,70,'#15afa8',true),cars,bus}],
+    [['Operations & Control'],'#995709',{signals:control,signs}],
+    [['Physical Infrastructure'],'#326395',{roads,tracks,surroundings}],
+    [['Environment &','Spatial Constraints'],'#327556',{terrain}]
   ]
   // Composite a whole object at once so the glow follows its silhouette.
   function paintGroup(paint,active,scale) {
@@ -235,7 +237,7 @@
         ctx.fillStyle=ink
         ctx.font='bold 23px Arial'
         ctx.textAlign='right'
-        ctx.fillText(label,365,i===3?96:78)
+        label.forEach((line,row)=>ctx.fillText(line,369,78+row*26,253))
       }
       ctx.restore()
     }
