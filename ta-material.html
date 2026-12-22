@@ -10,39 +10,29 @@
 #tour.ready{height:245svh}
 .stage{position:sticky;top:0;width:min(92%,1200px);margin:auto;height:calc(100svh - 70px);min-height:580px;display:grid;grid-template-columns:38% 62%;align-items:center}
 .kicker{font:bold 12px Arial;letter-spacing:2px;color:#962837}
-.stage h1{font-size:clamp(46px,5.2vw,78px);letter-spacing:-.045em;margin:18px 0}
-.stage p{line-height:1.5;color:#506264;max-width:390px}
+.stage h1{font:400 clamp(23px,2.2vw,33px)/1.19 Georgia,serif;letter-spacing:-.025em;margin:14px 0}
+.stage h1 strong:last-child{color:#92283a}
+.stage p{font-size:14px;line-height:1.48;color:#506264;margin:0}
 .stage canvas{width:100%;height:100%;min-height:0;display:block;background:radial-gradient(#d7dfd7 .9px,transparent 1px) center/19px 19px}
-.choices{margin:22px 0;max-width:405px}
-.stage button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
-.choices button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-top:1px solid #d9ded6;text-align:left;font-size:16px}
-.choices button:before{content:"";border-radius:4px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
-.choices b{margin-left:auto;font-size:clamp(11px,1.4vw,13px);color:var(--ink)}
-.choices button:is(:hover,[aria-pressed=true]){color:var(--ink);font-weight:bold}
-#toggle{background:#94253a;color:white;padding:12px 19px;border-radius:26px;font-size:14px;margin-right:16px}
-#toggle:hover{background:#71162a}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 10px}
+.stage button{font:600 13px Arial;cursor:pointer;color:inherit;border:1px solid #bdc9c4;background:transparent;border-radius:20px;padding:9px 13px}
+.choices button:hover{border-color:#92283a}
+.choices [aria-pressed=true]{background:#92283a;color:white;border-color:#92283a}
+#prompt{font-weight:bold;color:#20383c;margin-bottom:16px}
+#toggle{margin-right:14px;background:#20383c;color:white;border-color:#20383c}
 .stage a{font-size:14px}
-#prompt{min-height:3em}
 @media(max-width:760px){
-.stage{grid-template-columns:100%;grid-template-rows:auto 1fr auto;min-height:610px;padding:12px 0;height:calc(100svh - 110px)}
+.stage{grid-template-columns:100%;grid-template-rows:auto minmax(215px,1fr) auto;padding:10px 0;height:calc(100svh - 72px);min-height:620px}
 .intro{display:contents}
-.stage h1{font-size:clamp(29px,7.7vw,42px);margin:6px 0}
-.stage p{font-size:14px;margin:0;max-width:none}
+.stage h1{font-size:clamp(19px,4.9vw,24px);margin:6px 0}
+.stage p{font-size:13px;line-height:1.35}
 .stage canvas{grid-row:2}
-.choices{margin:4px 0 10px;max-width:none}
-.choices button{padding:6px 0;font-size:14px}
+.choices{margin:6px 0;gap:4px}
+.stage button{font-size:12px;padding:8px 9px}
+#prompt{margin-bottom:8px}
 .kicker{font-size:10px}
 }
-@media(max-width:760px) and (max-height:740px){
-.stage{height:100svh;min-height:0}
-.stage p{font-size:13px}
-.choices button{padding:4px 0}
-#toggle{padding:10px 14px}
-}
-@media(max-height:539px), (min-width:761px) and (max-height:640px){.stage{position:relative;height:auto}#tour.ready{height:auto}.stage canvas{height:410px}}
-@media(max-width:760px){.choices b{font-size:12px}}
-@media(max-width:355px){.choices button{font-size:12px}.choices b{font-size:11px}}
-@media(min-width:761px) and (max-width:900px){.choices button{font-size:13px}}
+@media(max-height:640px){.stage{position:relative;height:auto;min-height:0;padding:16px 0}#tour.ready{height:auto}.stage canvas{height:350px}}
 </style>
 </head>
 <body>
@@ -57,18 +47,20 @@
 <div class="stage">
 <div class="intro">
 <div><div class="kicker">TA MATERIAL &nbsp; / &nbsp; NC STATE</div>
-<h1>Inside an intersection</h1>
-<p id="prompt" aria-live="polite">Scroll to separate the four layers, or choose a layer to explore its role in traffic.</p></div>
+<h1><strong>Transportation engineering operates as a complex system science</strong>, where the ultimate goal is a <strong>multi-objective optimization balancing competing factors</strong>.</h1>
+<p>To show how NC State courses approach these trade-offs, I group the factors into four categories: stakeholders, roadside facilities, road facilities, and geotechnical and spatial constraints. Select a course to see what it emphasizes.</p></div>
 <div>
-<div class="choices" role="group" aria-label="Explore by layer">
-<button style="--ink:#a33243" data-q="How does a tram’s stopping distance affect where it can share a street with cars and buses?">Vehicles &amp; transit <b>CE 305 · CE 505</b></button>
-<button style="--ink:#995709" data-q="If the bus gets five more seconds of green, what happens to the queue on the crossing street?">Signals &amp; signs <b>CE 502</b></button>
-<button style="--ink:#326395" data-q="How would a wider corner help a turning bus, and how far would pedestrians have to walk?">Roads &amp; tracks <b>CE 503 · CE 505</b></button>
-<button style="--ink:#327556" data-q="Where could a new road cross the stream without a steep climb on either side?">Terrain &amp; topology <b>CE 305 · CE 503</b></button>
+<div class="choices" role="group" aria-label="NC State courses">
+<button data-focus="all" data-caption="All four categories">CE 305</button>
+<button data-focus="cars bus signals" data-caption="Road vehicles and traffic signals">CE 502</button>
+<button data-focus="terrain roads" data-caption="Topography, roads and intersections">CE 503</button>
+<button data-focus="bus" data-caption="Public transit · Bus">CE 497/595</button>
+<button data-focus="train" data-caption="Rail transportation · Train">CE 505</button>
 </div>
+<p id="prompt" aria-live="polite"></p>
 <button id="toggle">Separate layers ↓</button><a href="#ta-material">Course materials</a>
 </div></div>
-<canvas role="img" aria-label="An isometric four-way intersection with cars, a bus and a tram above signals, roads and contoured land."></canvas>
+<canvas role="img" aria-label="An isometric four-way intersection with cars, a bus and an electric train above signals, roads and contoured land."></canvas>
 </div></div>
 <main>
 <aside><h2>Dezhong (Tony) Xu</h2><p>Ph.D. student in Civil Engineering<br>North Carolina State University<br>Raleigh, North Carolina</p><a href="mailto:dxu7@ncsu.edu">dxu7@ncsu.edu</a><br><a href="https://github.com/Dejong614">GitHub</a></aside>
@@ -76,4 +68,4 @@
 <section id="ta-material"><h2>TA Material</h2>
 <h3>Course materials</h3><p>At NC State, I have supported CE 305, CE 502, CE 503, CE 505, and CE 497/595. Study guides and worked examples will appear here by course.</p>
 <h3>Tools</h3><p>Small tools for transportation engineering coursework will be posted here as they become available.</p></section>
-</div></main><script src="intersection.js"></script></body></html>
+</div></main><script src="intersection.js?v=courses1"></script></body></html>

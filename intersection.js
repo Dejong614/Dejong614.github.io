@@ -1,11 +1,13 @@
 (() => {
   const tour = document.querySelector('#tour'), canvas = tour.querySelector('canvas')
-  const ctx = canvas.getContext('2d'), toggle = tour.querySelector('#toggle')
+  let ctx = canvas.getContext('2d')
+  const buffer = document.createElement('canvas').getContext('2d')
+  const toggle = tour.querySelector('#toggle')
   const buttons = [...tour.querySelectorAll('.choices button')]
-  const prompt = tour.querySelector('#prompt'), intro = prompt.textContent
+  const prompt = tour.querySelector('#prompt')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const short = matchMedia('(max-height:539px), (min-width:761px) and (max-height:640px)')
-  let pitch, spread = 0, selected = -1, manual = null, frame
+  const short = matchMedia('(max-height:640px)')
+  let pitch, spread = 0, selected = 0, manual = null, frame
   const white = '#fffdf3', glass = '#29495d'
   // World coordinates in the two street directions, with height measured upward.
   const project = (x,y,z=0) => [x-y,(x+y)*pitch-z]
@@ -105,6 +107,8 @@
       box(s*76,s>0?-48:1,0,3,47,0,white)
       box(s>0?1:-48,s*76,0,47,3,0,white)
     }
+  }
+  function surroundings() {
     for(const y of [-31,-15]) {
       box(-155,y,0,310,3,0,'#364655')
       box(-155,y,0,310,1,0,'#c7d4d9')
@@ -126,6 +130,8 @@
       disk(x,y+7,42,3.6,'#8a6f3e')
       disk(x,y+7,32,3.6,red?'#316361':'#51ffad')
     }
+  }
+  function signs() {
     for(const [x,y] of [[-104,55],[104,-55]]) {
       box(x,y,0,3,3,39,glass)
       box(x-12,y,30,26,3,14,white)
@@ -134,7 +140,7 @@
       path([[4,33],[9,37],[4,41]].map(([a,z])=>project(x+a,y+4,z)),white)
     }
   }
-  function vehicle(x,y,length,color,tram=false) {
+  function vehicle(x,y,length,color,train=false) {
     const tall=length>46, h=tall?30:18
     box(x+3,y-11,0,length,27,0,'#213b5055')
     box(x,y-11,5,length,22,tall?13:8,color)
@@ -143,28 +149,55 @@
     for(let i=l+8;i<length-l-3;i+=10) box(x+i,y+10,13,2,1,h-11,white)
     box(x+l-1,y-11,h+2,length-2*l+2,22,3,tall?white:color)
     if(tall) box(x+12,y-6,h+5,17,12,3,'#b4c7ce')
-    if(tram) {
+    if(train) {
       path([[25,35],[36,46],[24,53],[13,44],[25,35]].map(([i,z])=>project(x+i,y,z)),glass,2)
       box(x+23,y-9,52,2,18,2,glass)
     }
-    for(const i of [7,length-7]) {
+    for(const i of (train?[7,17,length-17,length-7]:[7,length-7])) {
       disk(x+i,y+11,6,5,'#203443',1.18)
       disk(x+i,y+11,6,2.4,'#cad9d9')
-      box(x+length,y+(i===7?-9:5),8,1,4,3,'#fff6b0')
+      if(i===7 || i===length-7) box(x+length,y+(i===7?-9:5),8,1,4,3,'#fff6b0')
     }
   }
-  function vehicles() {
-    vehicle(-151,-22,70,'#15afa8',true)
+  function cars() {
     vehicle(-131,24,35,'#ff6857')
     ctx.save()
     ctx.scale(-1,1)
-    vehicle(-148,-23,61,'#ffb932')
     vehicle(88,23,36,'#8bafff')
     ctx.restore()
     vehicle(88,24,39,'#ef5146')
   }
-
-  const paint=[vehicles,control,roads,terrain]
+  function bus() {
+    ctx.save()
+    ctx.scale(-1,1)
+    vehicle(-148,-23,61,'#ffb932')
+    ctx.restore()
+  }
+  const layers=[
+    ['Stakeholders','#a33243',{train:()=>vehicle(-151,-22,70,'#15afa8',true),cars,bus}],
+    ['Roadside facilities','#995709',{signals:control,signs}],
+    ['Road facilities','#326395',{roads,surroundings}],
+    ['Geotech / space','#327556',{terrain}]
+  ]
+  // Composite a whole object at once so the glow follows its silhouette.
+  function paintGroup(paint,active,scale) {
+    const screen=ctx
+    ctx=buffer
+    ctx.resetTransform()
+    ctx.clearRect(0,0,canvas.width,canvas.height)
+    ctx.setTransform(screen.getTransform())
+    ctx.lineJoin=ctx.lineCap='round'
+    paint()
+    ctx=screen
+    ctx.save()
+    ctx.resetTransform()
+    if(active) {
+      ctx.shadowColor=selected===0?'#ffb12c':'#ff9600'
+      ctx.shadowBlur=scale*(selected===0?10:17)
+    } else ctx.globalAlpha=.21
+    ctx.drawImage(buffer.canvas,0,0)
+    ctx.restore()
+  }
   function draw() {
     const w=canvas.width,h=canvas.height
     ctx.clearRect(0,0,w,h)
@@ -180,7 +213,9 @@
       ctx.save()
       ctx.translate(0,(i-1.5)*223*t+(i===3?10:0))
       if(i===3) disk(0,0,-53,293,'#26494017',pitch*.88)
-      if(selected!==-1 && selected!==i) ctx.globalAlpha=.25
+      const [label,ink,groups]=layers[i]
+      const focus=buttons[selected].dataset.focus.split(' ')
+      const active=key=>focus.includes('all') || focus.includes(key)
       if(i<2 && t>0) {
         ctx.save()
         ctx.globalAlpha*=Math.max(0,(t-.38)/.62)
@@ -191,16 +226,16 @@
         }
         ctx.restore()
       }
-      paint[i]()
+      for(const [key,paint] of Object.entries(groups)) paintGroup(paint,active(key),scale)
       if(t>.65) {
         ctx.globalAlpha*=(t-.65)/.35
-        const ink=buttons[i].style.getPropertyValue('--ink')
+        if(!Object.keys(groups).some(active)) ctx.globalAlpha*=.45
         path([[223,23],[275,49],[316,49]],ink,2)
         disk(223,0,223*pitch-23,5,ink)
         ctx.fillStyle=ink
         ctx.font='bold 23px Arial'
         ctx.textAlign='right'
-        ctx.fillText(buttons[i].querySelector('b').textContent.replace(' · CE ',' · '),365,i===3?96:78)
+        ctx.fillText(label,365,i===3?96:78)
       }
       ctx.restore()
     }
@@ -210,14 +245,15 @@
   function select(i) {
     selected=i
     buttons.forEach((button,k)=>button.setAttribute('aria-pressed',k===i))
-    prompt.textContent=i<0?intro:buttons[i].dataset.q
+    prompt.textContent=buttons[i].dataset.caption
+    canvas.setAttribute('aria-label',buttons[i].textContent+' highlights '+prompt.textContent+' in the intersection diagram.')
   }
   function render() {
     frame=0
     const distance=tour.offsetHeight-innerHeight
     const progress=short.matches?0:Math.max(0,Math.min(1,-tour.getBoundingClientRect().top/Math.max(1,distance)*1.18))
     spread=manual ?? (reduced.matches?Number(progress>=.5):progress)
-    toggle.textContent=selected>=0?'Show all layers':spread>.5?'Reassemble ↑':'Separate layers ↓'
+    toggle.textContent=spread>.5?'Reassemble ↑':'Separate layers ↓'
     draw()
   }
   function schedule() {
@@ -227,32 +263,33 @@
     const dpr=Math.min(devicePixelRatio,2)
     canvas.width=Math.round(canvas.clientWidth*dpr)
     canvas.height=Math.round(canvas.clientHeight*dpr)
+    buffer.canvas.width=canvas.width
+    buffer.canvas.height=canvas.height
     schedule()
   }
   buttons.forEach((button,i)=>button.onclick=()=>{
-    manual=1
-    select(i===selected?-1:i)
-    schedule()
+    select(i)
+    if(button.dataset.focus.includes('terrain') && spread<.99) setSpread(1)
+    else schedule()
   })
-  toggle.onclick=()=>{
-    manual=selected>=0 || spread<=.5?1:0
+  function setSpread(value) {
+    manual=value
     if (!short.matches) {
       const top=tour.getBoundingClientRect().top+scrollY
-      scrollTo(0,manual?top+(tour.offsetHeight-innerHeight)*.9:Math.max(0,top-70))
+      scrollTo(0,value?top+(tour.offsetHeight-innerHeight)*.9:Math.max(0,top-70))
       manual=null
     }
-    select(-1)
     schedule()
   }
+  toggle.onclick=()=>setSpread(spread>.5?0:1)
   tour.hidden=false
   tour.classList.add('ready')
-  select(-1)
+  select(0)
   new ResizeObserver(resize).observe(canvas)
   reduced.addEventListener('change',schedule)
   addEventListener('scroll',()=>{
     if(!short.matches && manual!==null && (tour.getBoundingClientRect().top>=0 || tour.getBoundingClientRect().bottom<0)) {
       manual=null
-      select(-1)
     }
     if(manual===null && tour.getBoundingClientRect().bottom>=0) schedule()
   },{passive:true})
